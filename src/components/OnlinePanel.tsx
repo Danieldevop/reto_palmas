@@ -14,22 +14,17 @@ interface OnlinePanelProps {
 }
 
 const FLAGS = [
-  { code: 'NONE', label: 'None' },
+  { code: 'NONE', label: 'Ninguna' },
   { code: 'CO', label: 'CO · Colombia' },
   { code: 'US', label: 'US · United States' },
   { code: 'GB', label: 'GB · United Kingdom' },
   { code: 'DE', label: 'DE · Germany' },
   { code: 'FR', label: 'FR · France' },
-  { code: 'ES', label: 'ES · Spain' },
-  { code: 'BR', label: 'BR · Brazil' },
+  { code: 'ES', label: 'ES · España' },
+  { code: 'BR', label: 'BR · Brasil' },
   { code: 'PL', label: 'PL · Poland' },
   { code: 'TR', label: 'TR · Turkey' },
   { code: 'JP', label: 'JP · Japan' },
-  { code: 'RU', label: 'RU · Russia' },
-  { code: 'UA', label: 'UA · Ukraine' },
-  { code: 'CZ', label: 'CZ · Czechia' },
-  { code: 'SK', label: 'SK · Slovakia' },
-  { code: 'GR', label: 'GR · Greece' },
 ];
 
 const WORLDS = [
@@ -37,7 +32,7 @@ const WORLDS = [
   { name: 'World 1', count: 3 },
   { name: 'World 2', count: 2 },
   { name: 'World 3', count: 1 },
-  { name: 'World 4', count: 0, note: 'Ghost mode stays Off' },
+  { name: 'World 4', count: 0, note: 'Sin colisiones fantasma' },
 ];
 
 export const OnlinePanel: React.FC<OnlinePanelProps> = ({
@@ -55,11 +50,11 @@ export const OnlinePanel: React.FC<OnlinePanelProps> = ({
   const isWorld4 = settings.roam_world === 'World 4';
 
   return (
-    <section className="nfsu2-panel p-5 space-y-2">
-      <div className="mb-2">
-        <h2 className="text-lg font-bold italic text-[#a6e22e]">{tr(language, 'online')}</h2>
-        <p className="text-xs text-[#9a9f97] mt-0.5">
-          On this server now: 18 playing (12 in free roam, 6 in Online lobbies).
+    <section className="showroom-card p-6 space-y-2">
+      <div className="mb-3">
+        <h2 className="text-xl font-bold tracking-tight text-[#111317]">{tr(language, 'online')}</h2>
+        <p className="text-[13px] text-[#5c6370] mt-0.5">
+          En este servidor ahora: 18 conectados (12 en conducción libre, 6 en salas Online).
         </p>
       </div>
 
@@ -72,25 +67,25 @@ export const OnlinePanel: React.FC<OnlinePanelProps> = ({
 
       <SettingRow
         title={tr(language, 'yourName')}
-        description="What other players see over your car in free roam and in Online races."
+        description="Nombre que ven otros pilotos sobre tu vehículo en pista."
       >
         <input
           value={settings.roam_name}
           maxLength={15}
-          placeholder="profile name"
+          placeholder="nombre"
           onChange={(e) => onChange({ roam_name: e.target.value })}
-          className="nfsu2-control w-44 rounded-lg border border-[#3d443b] bg-[#141714] px-3 text-sm text-[#ededeb] outline-none focus:border-[#a6e22e]"
+          className="showroom-input w-48 px-3 text-sm"
         />
       </SettingRow>
 
       <SettingRow
         title={tr(language, 'yourFlag')}
-        description="Shown beside your name in free roam and the Online lobby."
+        description="Bandera mostrada junto a tu nombre en la sala."
       >
         <select
           value={settings.roam_flag}
           onChange={(e) => onChange({ roam_flag: e.target.value })}
-          className="nfsu2-control w-48 rounded-lg border border-[#3d443b] bg-[#141714] px-3 text-xs text-[#ededeb] outline-none focus:border-[#a6e22e]"
+          className="showroom-input w-48 px-3 text-[13px]"
         >
           {FLAGS.map((f) => (
             <option key={f.code} value={f.code}>{f.label}</option>
@@ -100,58 +95,58 @@ export const OnlinePanel: React.FC<OnlinePanelProps> = ({
 
       <SettingRow
         title={tr(language, 'licensePlate')}
-        description="Up to 8 letters and digits drawn on your rear bumper for everyone in free roam."
+        description="Hasta 8 caracteres visibles en la placa trasera de tu vehículo."
       >
         <div className="flex items-center gap-2.5">
-          <div className="px-2.5 py-1 rounded border border-[#d4d4d0] bg-[#ecece6] text-[#111311] font-mono font-black text-xs tracking-widest shadow-inner select-none">
-            {settings.license_plate || 'BAYVIEW'}
+          <div className="px-3 py-1.5 rounded-md border border-[#cfd4dc] bg-[#eceeef] text-[#111317] font-mono font-bold text-[13px] tracking-widest select-none">
+            {settings.license_plate || 'PALMAS2'}
           </div>
           <input
             value={settings.license_plate}
             maxLength={8}
-            placeholder="NFSRVD2"
+            placeholder="PALMAS2"
             onChange={(e) =>
               onChange({
                 license_plate: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8),
               })
             }
-            className="nfsu2-control w-32 rounded-lg border border-[#3d443b] bg-[#141714] px-3 text-xs font-mono uppercase text-[#ededeb] outline-none focus:border-[#a6e22e]"
+            className="showroom-input w-36 px-3 text-[13px] font-mono uppercase"
           />
         </div>
       </SettingRow>
 
       <SettingRow
-        title="Your horn"
-        description="Sounded with N (or left-stick click in free roam and races)."
+        title="Bocina del vehículo"
+        description="Suena al pulsar N en conducción libre y carreras."
       >
         <div className="flex items-center gap-2">
           <select
             value={settings.horn}
             onChange={(e) => onChange({ horn: e.target.value as SettingsState['horn'] })}
-            className="nfsu2-control rounded-lg border border-[#3d443b] bg-[#141714] px-3 text-xs text-[#ededeb] outline-none focus:border-[#a6e22e]"
+            className="showroom-input px-3 text-[13px]"
           >
-            <option value="stock">Stock horn</option>
+            <option value="stock">Original</option>
             <option value="dixie">Dixie</option>
-            <option value="old_car">Old car</option>
-            <option value="broken">Broken horn</option>
+            <option value="old_car">Clásica</option>
+            <option value="broken">Dañada</option>
             <option value="the_car_1977">The Car (1977)</option>
-            <option value="sputtering">Sputtering</option>
+            <option value="sputtering">Intermitente</option>
           </select>
           <button
             type="button"
             onClick={() => synthAudio.playHorn(settings.horn, settings.sound)}
-            className="nfsu2-btn !px-3 !text-xs"
-            title="Test horn sound"
+            className="showroom-btn !px-3.5 !text-[13px]"
+            title="Probar bocina"
           >
-            <Volume2 className="w-4 h-4 text-[#a6e22e]" />
-            Test
+            <Volume2 className="w-4 h-4 text-[#111317]" />
+            Probar
           </button>
         </div>
       </SettingRow>
 
       <SettingRow
         title={tr(language, 'world')}
-        description="Pick Main world to meet everyone, World 1-4, or a private room name."
+        description="Elige el mundo público o crea una sala privada."
       >
         <div className="flex flex-wrap items-center gap-2">
           <select
@@ -164,14 +159,14 @@ export const OnlinePanel: React.FC<OnlinePanelProps> = ({
                 onChange({ roam_world: v });
               }
             }}
-            className="nfsu2-control rounded-lg border border-[#3d443b] bg-[#141714] px-3 text-xs text-[#ededeb] outline-none focus:border-[#a6e22e]"
+            className="showroom-input px-3 text-[13px]"
           >
             {WORLDS.map((w) => (
               <option key={w.name} value={w.name}>
                 {w.name} ({w.count}) {w.note ? `· ${w.note}` : ''}
               </option>
             ))}
-            <option value="custom">Custom room...</option>
+            <option value="custom">Sala privada...</option>
           </select>
           {!WORLDS.some((w) => w.name === settings.roam_world) && (
             <input
@@ -181,8 +176,8 @@ export const OnlinePanel: React.FC<OnlinePanelProps> = ({
                 setCustomWorld(e.target.value);
                 onChange({ roam_world: e.target.value });
               }}
-              placeholder="Room name"
-              className="nfsu2-control w-32 rounded-lg border border-[#3d443b] bg-[#141714] px-3 text-xs text-[#ededeb] outline-none focus:border-[#a6e22e]"
+              placeholder="Nombre de sala"
+              className="showroom-input w-36 px-3 text-[13px]"
             />
           )}
         </div>
@@ -192,28 +187,28 @@ export const OnlinePanel: React.FC<OnlinePanelProps> = ({
         <button
           type="button"
           onClick={() => setShowMore((v) => !v)}
-          className="text-xs font-semibold text-[#a6e22e] hover:underline cursor-pointer"
+          className="text-[13px] font-semibold text-[#111317] hover:underline cursor-pointer"
         >
-          {showMore ? 'Hide more Online settings' : 'More Online settings (Ghost mode, car limit, quick chat)'}
+          {showMore ? 'Ocultar ajustes avanzados Online' : 'Más opciones Online (modo fantasma, límite de autos, chat rápido)'}
         </button>
       </div>
 
       {showMore && (
-        <div className="pt-2 space-y-1 border-t border-[#242823]">
+        <div className="pt-2 space-y-1 border-t border-[#e4e6eb]">
           <SettingRow
             title={tr(language, 'ghostMode')}
             description={
               isWorld4
-                ? 'World 4 keeps Ghost mode Off for everyone.'
-                : 'Off collides with players. Players passes through other racers. Everything passes through traffic too.'
+                ? 'World 4 mantiene las colisiones activas para todos.'
+                : 'Desactivado colisiona con jugadores. Jugadores traspasa rivales. Todo traspasa también el tráfico.'
             }
           >
             <SegmentedControl
               value={isWorld4 ? 'off' : settings.ghost_mode}
               options={[
                 { value: 'off', label: 'Off' },
-                { value: 'players', label: 'Players' },
-                { value: 'everything', label: 'Everything' },
+                { value: 'players', label: 'Jugadores' },
+                { value: 'everything', label: 'Todo' },
               ]}
               onChange={(v) => {
                 if (!isWorld4) onChange({ ghost_mode: v as SettingsState['ghost_mode'] });
@@ -222,13 +217,13 @@ export const OnlinePanel: React.FC<OnlinePanelProps> = ({
           </SettingRow>
 
           <SettingRow
-            title="Players' cars shown"
-            description="Auto shows 32 on computers and scales up to 64 when GPU headroom allows."
+            title="Autos de jugadores visibles"
+            description="Auto muestra hasta 32 vehículos y escala según rendimiento."
           >
             <select
               value={settings.roam_cars}
               onChange={(e) => onChange({ roam_cars: e.target.value as SettingsState['roam_cars'] })}
-              className="nfsu2-control rounded-lg border border-[#3d443b] bg-[#141714] px-3 text-xs text-[#ededeb] outline-none"
+              className="showroom-input px-3 text-[13px]"
             >
               <option value="auto">Auto (32+)</option>
               <option value="16">16</option>
@@ -240,35 +235,35 @@ export const OnlinePanel: React.FC<OnlinePanelProps> = ({
           </SettingRow>
 
           <SettingRow
-            title="Quick chat"
-            description="Press 1-4 then 1-4 in free roam and races to send quick phrases."
+            title="Chat rápido"
+            description="Pulsa 1-4 en pista para enviar mensajes rápidos."
           >
             <ToggleSwitch checked={settings.quick_chat} onChange={(v) => onChange({ quick_chat: v })} />
           </SettingRow>
 
           <SettingRow
-            title="Game's Online mode"
-            description="Enables EA Online lobby, ranked sprints, and circuits."
+            title="Modo Online clásico"
+            description="Habilita carreras clasificatorias y lobbies."
           >
             <ToggleSwitch checked={settings.online_mode} onChange={(v) => onChange({ online_mode: v })} />
           </SettingRow>
 
           {blocked.length > 0 && (
             <div className="pt-3">
-              <div className="text-xs font-semibold text-[#ededeb] mb-2">Blocked players</div>
+              <div className="text-[13px] font-semibold text-[#111317] mb-2">Jugadores bloqueados</div>
               <div className="flex flex-wrap gap-2">
                 {blocked.map((b) => (
                   <span
                     key={b.id}
-                    className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#141714] border border-[#2c312b] text-xs"
+                    className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#f4f5f8] border border-[#e4e6eb] text-[13px]"
                   >
                     {b.name}
                     <button
                       type="button"
                       onClick={() => onUnblock(b.id)}
-                      className="text-[#a6e22e] hover:underline cursor-pointer"
+                      className="text-[#111317] font-semibold hover:underline cursor-pointer"
                     >
-                      Unblock
+                      Desbloquear
                     </button>
                   </span>
                 ))}

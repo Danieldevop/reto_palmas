@@ -96,6 +96,8 @@ export interface Profile {
   name: string;
   car: string;
   carColor: string;
+  customGlbId?: string;
+  customGlbYawDeg?: number;
   stage: number;
   cash: number;
   repStars: number;

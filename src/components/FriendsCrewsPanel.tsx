@@ -31,7 +31,7 @@ export const FriendsCrewsPanel: React.FC<FriendsCrewsPanelProps> = ({
   const [creatingCrew, setCreatingCrew] = useState(false);
   const [crewName, setCrewName] = useState('');
   const [crewTag, setCrewTag] = useState('');
-  const [crewColor, setCrewColor] = useState('#a6e22e');
+  const [crewColor, setCrewColor] = useState('#111317');
 
   const pending = friends.filter((f) => f.pending);
   const active = friends
@@ -39,28 +39,28 @@ export const FriendsCrewsPanel: React.FC<FriendsCrewsPanelProps> = ({
     .filter((f) => f.name.toLowerCase().includes(filter.toLowerCase()));
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Crews */}
-      <section className="nfsu2-panel p-5 space-y-4">
-        <div className="flex items-center justify-between">
+      <section className="showroom-card p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold italic text-[#a6e22e]">Crews</h2>
-            <p className="text-xs text-[#9a9f97]">
-              Crew mates keep their tag colour over their car and always show on your world map.
+            <h2 className="text-xl font-bold tracking-tight text-[#111317]">Clubes (Crews)</h2>
+            <p className="text-[13px] text-[#5c6370] mt-0.5">
+              Los miembros de tu club mantienen su distintivo visible y aparecen siempre en el minimapa.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setCreatingCrew((v) => !v)}
-            className="nfsu2-btn !h-9 !px-3.5 !text-xs"
+            className="showroom-btn !h-9 !px-3.5 !text-[13px]"
           >
-            <Plus className="w-3.5 h-3.5" /> New crew
+            <Plus className="w-4 h-4" /> Nuevo club
           </button>
         </div>
 
         {creatingCrew && (
           <form
-            className="rounded-lg border border-[#2c312b] bg-[#141714] p-3.5 flex flex-wrap items-end gap-3"
+            className="showroom-subcard p-4 flex flex-wrap items-end gap-3"
             onSubmit={(e) => {
               e.preventDefault();
               if (!crewName.trim() || !crewTag.trim()) return;
@@ -70,68 +70,66 @@ export const FriendsCrewsPanel: React.FC<FriendsCrewsPanelProps> = ({
               setCreatingCrew(false);
             }}
           >
-            <div className="flex-1 min-w-[160px]">
-              <label className="block text-[11px] text-[#9a9f97] mb-1">Crew name</label>
+            <div className="flex-1 min-w-[180px]">
+              <label className="block text-xs font-semibold text-[#5c6370] mb-1">Nombre del club</label>
               <input
                 value={crewName}
                 onChange={(e) => setCrewName(e.target.value)}
-                placeholder="Bayview Runners"
-                className="h-9 w-full rounded-lg border border-[#3d443b] bg-[#0e100e] px-3 text-xs text-[#ededeb] outline-none focus:border-[#a6e22e]"
+                placeholder="Las Palmas Midnight"
+                className="showroom-input !h-9 w-full px-3 text-[13px]"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-[#9a9f97] mb-1">Tag (4 max)</label>
+              <label className="block text-xs font-semibold text-[#5c6370] mb-1">Sigla (máx 4)</label>
               <input
                 value={crewTag}
                 maxLength={4}
                 onChange={(e) => setCrewTag(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
-                placeholder="BVR"
-                className="h-9 w-20 rounded-lg border border-[#3d443b] bg-[#0e100e] px-2.5 text-xs font-mono text-[#ededeb] outline-none focus:border-[#a6e22e]"
+                placeholder="LPM"
+                className="showroom-input !h-9 w-24 px-2.5 text-[13px] font-mono"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-[#9a9f97] mb-1">Colour</label>
+              <label className="block text-xs font-semibold text-[#5c6370] mb-1">Color</label>
               <input
                 type="color"
                 value={crewColor}
                 onChange={(e) => setCrewColor(e.target.value)}
-                className="h-9 w-12 rounded-lg border border-[#3d443b] bg-[#0e100e] p-1 cursor-pointer"
+                className="h-9 w-12 rounded-lg border border-[#cfd4dc] bg-white p-1 cursor-pointer"
               />
             </div>
-            <button type="submit" className="nfsu2-btn !h-9 !text-xs border-[#a6e22e] text-[#a6e22e]">
-              Create
+            <button type="submit" className="showroom-btn-primary !h-9 !text-[13px]">
+              Crear club
             </button>
           </form>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {crews.map((crew) => (
             <div
               key={crew.id}
-              className="rounded-lg border border-[#2c312b] bg-[#141714] p-3 flex items-center justify-between gap-3"
+              className="showroom-subcard p-4 flex items-center justify-between gap-3"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <span
-                    className="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold text-[#0e100e]"
+                    className="px-2 py-0.5 rounded text-xs font-mono font-bold text-white"
                     style={{ backgroundColor: crew.color }}
                   >
                     [{crew.tag}]
                   </span>
-                  <span className="text-sm font-semibold text-[#ededeb] truncate">{crew.name}</span>
+                  <span className="text-[15px] font-bold text-[#111317] truncate">{crew.name}</span>
                 </div>
-                <div className="text-xs text-[#9a9f97] mt-1 flex items-center gap-1">
-                  <Users className="w-3 h-3" /> {crew.members} drivers
+                <div className="text-[13px] text-[#5c6370] mt-1 flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5" /> {crew.members} pilotos
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => onToggleCrew(crew.id)}
-                className={`nfsu2-btn !h-8 !px-3 !text-xs ${
-                  crew.joined ? '!border-[#a6e22e] text-[#a6e22e]' : ''
-                }`}
+                className={crew.joined ? 'showroom-btn-primary !h-8 !px-3.5 !text-[13px]' : 'showroom-btn !h-8 !px-3.5 !text-[13px]'}
               >
-                {crew.joined ? 'Joined' : 'Join'}
+                {crew.joined ? 'Miembro' : 'Unirse'}
               </button>
             </div>
           ))}
@@ -139,11 +137,13 @@ export const FriendsCrewsPanel: React.FC<FriendsCrewsPanelProps> = ({
       </section>
 
       {/* Friends */}
-      <section className="nfsu2-panel p-5 space-y-4">
+      <section className="showroom-card p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold italic text-[#a6e22e]">{tr(language, 'friendsCrews')}</h2>
-            <p className="text-xs text-[#9a9f97]">Up to 250 friends · Join drops you right behind their car.</p>
+            <h2 className="text-xl font-bold tracking-tight text-[#111317]">{tr(language, 'friendsCrews')}</h2>
+            <p className="text-[13px] text-[#5c6370] mt-0.5">
+              Hasta 250 amigos · Unirte te ubica justo detrás de su auto en ruta.
+            </p>
           </div>
 
           <form
@@ -158,39 +158,39 @@ export const FriendsCrewsPanel: React.FC<FriendsCrewsPanelProps> = ({
             <input
               value={friendName}
               maxLength={15}
-              placeholder="Add player by name"
+              placeholder="Agregar piloto..."
               onChange={(e) => setFriendName(e.target.value)}
-              className="nfsu2-control !h-9 w-40 rounded-lg border border-[#3d443b] bg-[#141714] px-3 text-xs text-[#ededeb] outline-none focus:border-[#a6e22e]"
+              className="showroom-input !h-9 w-44 px-3 text-[13px]"
             />
-            <button type="submit" className="nfsu2-btn !h-9 !px-3 !text-xs">
-              <UserPlus className="w-3.5 h-3.5" /> Add
+            <button type="submit" className="showroom-btn !h-9 !px-3.5 !text-[13px]">
+              <UserPlus className="w-4 h-4" /> Agregar
             </button>
           </form>
         </div>
 
         {pending.length > 0 && (
-          <div className="rounded-lg border border-[#a6e22e]/50 bg-[#a6e22e]/[0.06] p-3 space-y-2">
-            <div className="text-xs font-bold text-[#a6e22e]">Friend requests ({pending.length})</div>
+          <div className="showroom-subcard p-3.5 space-y-2 border-[#111317]/20">
+            <div className="text-[13px] font-bold text-[#111317]">Solicitudes pendientes ({pending.length})</div>
             {pending.map((req) => (
-              <div key={req.id} className="flex items-center justify-between gap-2 text-xs">
+              <div key={req.id} className="flex items-center justify-between gap-2 text-[13px]">
                 <div>
-                  <span className="font-semibold text-[#ededeb]">{req.name}</span>
-                  <span className="text-[#9a9f97] ml-2">[{req.flag}] · {req.car}</span>
+                  <span className="font-semibold text-[#111317]">{req.name}</span>
+                  <span className="text-[#5c6370] ml-2">[{req.flag}] · {req.car}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => onAcceptFriend(req.id)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#a6e22e] text-[#0e100e] font-semibold cursor-pointer"
+                    className="showroom-btn-primary !h-8 !px-3 !text-xs"
                   >
-                    <Check className="w-3 h-3" /> Accept
+                    <Check className="w-3.5 h-3.5" /> Aceptar
                   </button>
                   <button
                     type="button"
                     onClick={() => onRemoveFriend(req.id)}
-                    className="p-1 text-[#9a9f97] hover:text-[#f05d5e] cursor-pointer"
+                    className="p-1.5 text-[#5c6370] hover:text-red-600 cursor-pointer"
                   >
-                    <X className="w-3.5 h-3.5" />
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -199,36 +199,36 @@ export const FriendsCrewsPanel: React.FC<FriendsCrewsPanelProps> = ({
         )}
 
         <div className="relative">
-          <Search className="w-3.5 h-3.5 text-[#9a9f97] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#8b929e] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            placeholder="Filter friends..."
-            className="nfsu2-control !h-9 w-full rounded-lg border border-[#3d443b] bg-[#141714] pl-8 pr-3 text-xs text-[#ededeb] outline-none focus:border-[#a6e22e]"
+            placeholder="Filtrar amigos..."
+            className="showroom-input !h-10 w-full pl-9 pr-3 text-[13px]"
           />
         </div>
 
-        <div className="divide-y divide-[#232722]">
+        <div className="divide-y divide-[#eceef2]">
           {active.map((f) => (
-            <div key={f.id} className="py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div key={f.id} className="py-3 flex flex-wrap items-center justify-between gap-3 text-[13px]">
               <div>
                 <div className="flex items-center gap-2">
                   <span
-                    className={`w-2 h-2 rounded-full ${
+                    className={`w-2.5 h-2.5 rounded-full ${
                       f.status === 'online'
-                        ? 'bg-[#a6e22e]'
+                        ? 'bg-emerald-500'
                         : f.status === 'in_race'
-                          ? 'bg-amber-400'
-                          : 'bg-[#5c625a]'
+                          ? 'bg-amber-500'
+                          : 'bg-[#9ca3af]'
                     }`}
                   />
-                  <span className="font-semibold text-[#ededeb] text-sm">{f.name}</span>
-                  <span className="px-1.5 py-0.5 rounded bg-[#141714] border border-[#2c312b] text-[10px] font-mono text-[#9a9f97]">
+                  <span className="font-bold text-[#111317] text-[15px]">{f.name}</span>
+                  <span className="px-2 py-0.5 rounded bg-[#f4f5f8] border border-[#e4e6eb] text-xs font-mono text-[#5c6370]">
                     {f.flag}
                   </span>
-                  {f.discord && <span className="text-[#9a9f97]">Discord: {f.discord}</span>}
+                  {f.discord && <span className="text-[#5c6370]">Discord: {f.discord}</span>}
                 </div>
-                <div className="text-[#9a9f97] mt-0.5">
+                <div className="text-[#5c6370] mt-0.5">
                   {f.car} · {f.world}
                 </div>
               </div>
@@ -237,18 +237,18 @@ export const FriendsCrewsPanel: React.FC<FriendsCrewsPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => onJoinFriend(f.world)}
-                    className="nfsu2-btn !h-8 !px-3 !text-xs !border-[#a6e22e]/60 text-[#a6e22e]"
+                    className="showroom-btn-primary !h-8 !px-3.5 !text-[13px]"
                   >
-                    <Play className="w-3 h-3" /> Join
+                    <Play className="w-3.5 h-3.5" /> Unirse
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => onRemoveFriend(f.id)}
-                  className="p-1.5 text-[#9a9f97] hover:text-[#f05d5e] cursor-pointer"
-                  title="Remove friend"
+                  className="p-1.5 text-[#5c6370] hover:text-red-600 cursor-pointer"
+                  title="Eliminar amigo"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
             </div>

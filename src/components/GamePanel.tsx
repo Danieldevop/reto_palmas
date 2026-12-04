@@ -39,18 +39,18 @@ export const GamePanel: React.FC<GamePanelProps> = ({
   };
 
   return (
-    <div className="space-y-4">
-      <section className="nfsu2-panel p-5 space-y-1">
-        <h2 className="text-lg font-bold italic text-[#a6e22e] mb-2">{tr(language, 'game')}</h2>
+    <div className="space-y-5">
+      <section className="showroom-card p-6 space-y-1">
+        <h2 className="text-xl font-bold tracking-tight text-[#111317] mb-3">{tr(language, 'game')}</h2>
 
         <SettingRow
-          title="Language"
-          description="Menus, start page, and game text."
+          title="Idioma"
+          description="Menús, showroom y textos dentro del juego."
         >
           <select
             value={settings.language}
             onChange={(e) => onChange({ language: e.target.value as LanguageCode })}
-            className="nfsu2-control rounded-lg border border-[#3d443b] bg-[#141714] px-3 text-xs text-[#ededeb] outline-none focus:border-[#a6e22e]"
+            className="showroom-input px-3 text-[13px]"
           >
             {LANGUAGES.map((l) => (
               <option key={l.code} value={l.code}>{l.label}</option>
@@ -59,34 +59,34 @@ export const GamePanel: React.FC<GamePanelProps> = ({
         </SettingRow>
 
         <SettingRow
-          title="Music in drag and drift races"
-          description="Play EA Trax during drag and drift events instead of engine-only audio."
+          title="Música en eventos drag y drift"
+          description="Reproduce música durante carreras técnicas."
         >
           <ToggleSwitch checked={settings.race_music} onChange={(v) => onChange({ race_music: v })} />
         </SettingRow>
 
         <SettingRow
-          title="Autosave"
-          description="Automatically saves progress after races, purchases, and options."
+          title="Autoguardado"
+          description="Guarda automáticamente tu progreso tras cada sesión."
         >
           <ToggleSwitch checked={settings.autosave} onChange={(v) => onChange({ autosave: v })} />
         </SettingRow>
 
         <SettingRow
-          title="Sound"
-          description="Master game audio and synthesized horns/whine."
+          title="Audio del motor y efectos"
+          description="Sonido principal, transmisión y bocinas."
         >
           <ToggleSwitch checked={settings.sound} onChange={(v) => onChange({ sound: v })} />
         </SettingRow>
 
         <SettingRow
-          title="Startup movies"
-          description="Skippable lets Enter/Space skip intros immediately."
+          title="Secuencias de inicio"
+          description="Permite omitir intros pulsando Enter o Espacio."
         >
           <SegmentedControl
             value={settings.startup_movies}
             options={[
-              { value: 'skippable', label: 'Skippable' },
+              { value: 'skippable', label: 'Saltables' },
               { value: 'original', label: 'Original' },
               { value: 'off', label: 'Off' },
             ]}
@@ -95,24 +95,24 @@ export const GamePanel: React.FC<GamePanelProps> = ({
         </SettingRow>
       </section>
 
-      <section className="nfsu2-panel p-5 space-y-1">
-        <h3 className="text-base font-bold italic text-[#a6e22e] mb-2">Display</h3>
+      <section className="showroom-card p-6 space-y-1">
+        <h3 className="text-lg font-bold tracking-tight text-[#111317] mb-3">Pantalla y Gráficos</h3>
 
         <SettingRow
-          title="Full screen on Play"
-          description="Opens the game view full screen when you press Play."
+          title="Pantalla completa al correr"
+          description="Abre la pista en pantalla completa automáticamente."
         >
           <ToggleSwitch checked={settings.fullscreen} onChange={(v) => onChange({ fullscreen: v })} />
         </SettingRow>
 
         <SettingRow
-          title="Frame rate"
-          description="Auto matches your display refresh rate (60 / 120 / 240 Hz)."
+          title="Límite de fotogramas"
+          description="Auto se sincroniza con la tasa de refresco de tu monitor."
         >
           <select
             value={settings.fps_limit}
             onChange={(e) => onChange({ fps_limit: e.target.value as SettingsState['fps_limit'] })}
-            className="nfsu2-control rounded-lg border border-[#3d443b] bg-[#141714] px-3 text-xs text-[#ededeb] outline-none"
+            className="showroom-input px-3 text-[13px]"
           >
             <option value="auto">Auto</option>
             <option value="30">30 fps</option>
@@ -123,8 +123,8 @@ export const GamePanel: React.FC<GamePanelProps> = ({
         </SettingRow>
 
         <SettingRow
-          title="HUD layout"
-          description="4:3 keeps the minimap and tach inside the center zone on phones."
+          title="Disposición del HUD"
+          description="4:3 centra el minimapa y el tacómetro en pantallas estrechas."
         >
           <SegmentedControl
             value={settings.hud_layout}
@@ -137,13 +137,13 @@ export const GamePanel: React.FC<GamePanelProps> = ({
         </SettingRow>
 
         <SettingRow
-          title="3D proportions"
-          description="Corrected makes wheels perfectly round instead of 10% stretched."
+          title="Proporciones 3D"
+          description="Corregido mantiene las ruedas y llantas perfectamente redondas."
         >
           <SegmentedControl
             value={settings.proportions}
             options={[
-              { value: 'corrected', label: 'Corrected' },
+              { value: 'corrected', label: 'Corregido' },
               { value: 'original', label: 'Original' },
             ]}
             onChange={(v) => onChange({ proportions: v as 'original' | 'corrected' })}
@@ -151,15 +151,15 @@ export const GamePanel: React.FC<GamePanelProps> = ({
         </SettingRow>
 
         <SettingRow
-          title="Anti-aliasing (4x FSAA)"
-          description="Smoother edges on cars, streetlights, and road markings."
+          title="Suavizado de bordes (4x FSAA)"
+          description="Suaviza siluetas del auto, postes y señalización en pista."
         >
           <ToggleSwitch checked={settings.fsaa} onChange={(v) => onChange({ fsaa: v })} />
         </SettingRow>
 
         <SettingRow
-          title="Exposure & White Level"
-          description={`Exposure ${settings.exposure}% · White level ${settings.white_level}%`}
+          title="Exposición y nivel de blancos"
+          description={`Exposición ${settings.exposure}% · Blancos ${settings.white_level}%`}
         >
           <div className="flex items-center gap-3 w-56">
             <input
@@ -168,8 +168,8 @@ export const GamePanel: React.FC<GamePanelProps> = ({
               max={200}
               value={settings.exposure}
               onChange={(e) => onChange({ exposure: Number(e.target.value) })}
-              className="w-full accent-[#a6e22e]"
-              title="Exposure"
+              className="w-full accent-[#111317]"
+              title="Exposición"
             />
             <input
               type="range"
@@ -177,28 +177,28 @@ export const GamePanel: React.FC<GamePanelProps> = ({
               max={100}
               value={settings.white_level}
               onChange={(e) => onChange({ white_level: Number(e.target.value) })}
-              className="w-full accent-[#a6e22e]"
-              title="White level"
+              className="w-full accent-[#111317]"
+              title="Nivel de blancos"
             />
           </div>
         </SettingRow>
       </section>
 
       {/* settings.ini editor & Reset */}
-      <section className="nfsu2-panel p-5 space-y-3">
+      <section className="showroom-card p-6 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <button type="button" onClick={handleOpenIni} className="nfsu2-btn !h-9 !px-3.5 !text-xs">
-            <FileCode className="w-3.5 h-3.5 text-[#a6e22e]" />
-            {showIniEditor ? 'Hide settings.ini editor' : 'Edit settings.ini as text'}
+          <button type="button" onClick={handleOpenIni} className="showroom-btn !h-9 !px-3.5 !text-[13px]">
+            <FileCode className="w-4 h-4 text-[#111317]" />
+            {showIniEditor ? 'Ocultar editor settings.ini' : 'Editar settings.ini como texto'}
           </button>
 
           <button
             type="button"
             onClick={onResetAll}
-            className="nfsu2-btn !h-9 !px-3.5 !text-xs text-[#f05d5e]"
+            className="showroom-btn !h-9 !px-3.5 !text-[13px] !text-red-600 hover:!border-red-600"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Reset all settings
+            <RotateCcw className="w-4 h-4" />
+            Restablecer todo
           </button>
         </div>
 
@@ -209,38 +209,38 @@ export const GamePanel: React.FC<GamePanelProps> = ({
               onChange={(e) => setIniDraft(e.target.value)}
               rows={14}
               spellCheck={false}
-              className="w-full rounded-lg border border-[#3d443b] bg-[#101210] p-3 text-xs font-mono text-[#d6dad3] outline-none focus:border-[#a6e22e]"
+              className="w-full rounded-xl border border-[#cfd4dc] bg-[#f8f9fb] p-3.5 text-[13px] font-mono text-[#111317] outline-none focus:border-[#111317]"
             />
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] text-[#9a9f97]">
-                Same keys and sections as the native Mac &amp; WASM runtime.
+              <span className="text-[13px] text-[#5c6370]">
+                Claves compatibles con el formato original de configuración.
               </span>
               <button
                 type="button"
                 onClick={handleApplyIni}
-                className="nfsu2-btn !h-9 !px-4 !text-xs !border-[#a6e22e] text-[#a6e22e]"
+                className="showroom-btn-primary !h-9 !px-4 !text-[13px]"
               >
-                Apply settings.ini
+                Aplicar settings.ini
               </button>
             </div>
 
             {iniWarnings.length > 0 && (
-              <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 space-y-1 text-xs">
-                <div className="font-semibold text-amber-300 flex items-center gap-1.5">
-                  <AlertTriangle className="w-3.5 h-3.5" /> Ignored lines
+              <div className="rounded-xl border border-amber-300 bg-amber-50 p-3.5 space-y-1 text-[13px]">
+                <div className="font-semibold text-amber-800 flex items-center gap-1.5">
+                  <AlertTriangle className="w-4 h-4" /> Líneas ignoradas
                 </div>
                 {iniWarnings.map((w) => (
-                  <div key={w.line} className="text-amber-200/90 font-mono text-[11px]">
-                    Line {w.line} ({w.text}): {w.reason}
+                  <div key={w.line} className="text-amber-700 font-mono text-xs">
+                    Línea {w.line} ({w.text}): {w.reason}
                   </div>
                 ))}
               </div>
             )}
 
             {extraKeys.length > 0 && (
-              <div className="rounded-lg border border-[#2c312b] bg-[#141714] p-3 text-xs">
-                <div className="font-semibold text-[#ededeb] mb-1">Other settings in this file</div>
-                <div className="font-mono text-[11px] text-[#9a9f97] space-y-0.5">
+              <div className="showroom-subcard p-3.5 text-[13px]">
+                <div className="font-semibold text-[#111317] mb-1">Otros parámetros detectados</div>
+                <div className="font-mono text-xs text-[#5c6370] space-y-0.5">
                   {extraKeys.map((k) => (
                     <div key={k.key}>{k.key} = {k.value}</div>
                   ))}

@@ -1,17 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0e100e;
-  --panel: #191c18;
-  --panel-alt: #141714;
-  --surface: #222621;
-  --border: #2c312b;
-  --border-strong: #3d443b;
+  --showroom-bg: #f6f7f9;
+  --showroom-surface: #ffffff;
+  --showroom-subsurface: #f8f9fb;
+  --showroom-studio: #eceeef;
+  --showroom-border: #e4e6eb;
+  --showroom-border-strong: #cfd4dc;
+  --showroom-ink: #111317;
+  --showroom-muted: #5c6370;
+  --obsidian: #0d0e11;
+
+  /* In-game 3D HUD tokens (used by LasPalmasSession overlays) */
+  --bg: #0d0e11;
+  --panel: #14161b;
+  --panel-alt: #101216;
+  --surface: #1d2027;
+  --border: #262932;
+  --border-strong: #373c48;
   --lime: #a6e22e;
   --lime-bright: #b9f242;
   --lime-dim: rgba(166, 226, 46, 0.14);
   --text: #ededeb;
-  --muted: #9a9f97;
+  --muted: #9aa0aa;
   --danger: #f05d5e;
 }
 
@@ -19,35 +30,123 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 16.5px;
+}
+
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.45;
+  background: var(--showroom-bg);
+  color: var(--showroom-ink);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .kbd-cap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 26px;
-  height: 24px;
-  padding: 0 7px;
-  border-radius: 5px;
-  border: 1px solid #484f46;
-  background: #141613;
-  color: #e4e7e1;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #d4d8e0;
+  background: #f3f4f7;
+  color: #111317;
   font-size: 12px;
-  font-weight: 500;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.6);
+  font-weight: 600;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  box-shadow: inset 0 -1px 0 rgba(17, 19, 23, 0.08);
 }
 
+.showroom-card {
+  background: var(--showroom-surface);
+  border: 1px solid var(--showroom-border);
+  border-radius: 14px;
+  color: var(--showroom-ink);
+}
+
+.showroom-subcard {
+  background: var(--showroom-subsurface);
+  border: 1px solid var(--showroom-border);
+  border-radius: 10px;
+  color: var(--showroom-ink);
+}
+
+.showroom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 1px solid var(--showroom-border-strong);
+  background: #ffffff;
+  color: var(--showroom-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 120ms ease, background-color 120ms ease, transform 80ms ease;
+}
+
+.showroom-btn:hover {
+  border-color: #111317;
+  background: #f8f9fb;
+}
+
+.showroom-btn:active {
+  transform: translateY(1px);
+}
+
+.showroom-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 9px;
+  border: 1px solid #111317;
+  background: #111317;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, transform 80ms ease;
+}
+
+.showroom-btn-primary:hover {
+  background: #252933;
+}
+
+.showroom-input {
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--showroom-border-strong);
+  background: #ffffff;
+  color: var(--showroom-ink);
+  outline: none;
+  transition: border-color 120ms ease;
+}
+
+.showroom-input:focus {
+  border-color: #111317;
+}
+
+/* In-game dark HUD panel classes (only used inside LasPalmasSession) */
 .nfsu2-panel {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
+  color: var(--text);
 }
 
 .nfsu2-control {
@@ -64,48 +163,31 @@ body {
   padding: 0 16px;
   border-radius: 8px;
   border: 1px solid var(--border-strong);
-  background: #141714;
+  background: #16181e;
   color: var(--text);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: border-color 120ms ease, background-color 120ms ease, transform 80ms ease;
 }
 
 .nfsu2-btn:hover {
-  border-color: #626c5f;
-  background: #20241f;
+  border-color: #5b6374;
+  background: #1f222a;
 }
 
-.nfsu2-btn:active {
-  transform: translateY(1px);
-}
-
-.nfsu2-btn-lime {
-  border: 2px solid var(--lime);
-  background: linear-gradient(180deg, rgba(166, 226, 46, 0.12), rgba(166, 226, 46, 0.04));
-  color: var(--text);
-  box-shadow: 0 0 22px rgba(166, 226, 46, 0.18);
-}
-
-.nfsu2-btn-lime:hover {
-  background: linear-gradient(180deg, rgba(166, 226, 46, 0.2), rgba(166, 226, 46, 0.08));
-  border-color: var(--lime-bright);
-  box-shadow: 0 0 28px rgba(166, 226, 46, 0.28);
-}
-
-/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #111311;
+  background: #eef0f4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #30352f;
+  background: #c7cdd6;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #424940;
+  background: #9fa8b6;
 }

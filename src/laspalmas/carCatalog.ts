@@ -1,0 +1,168 @@
+import type { CarBodyStyle } from './buildCarMesh';
+
+export interface CatalogCar {
+  id: string;
+  name: string;
+  brand: string;
+  bodyType: 'Coupé' | 'Supercar' | 'Sedán';
+  bodyStyle: CarBodyStyle;
+  defaultPaint: string;
+  specLine: string;
+  powerHp: number;
+  drivetrain: 'RWD' | 'AWD';
+  weightKg: number;
+  rating: number;
+  tier: string;
+  description: string;
+}
+
+export const CATALOG_CARS: CatalogCar[] = [
+  {
+    id: 'bmw_m3_gtr',
+    name: 'BMW M3 GTR (E46)',
+    brand: 'BMW',
+    bodyType: 'Coupé',
+    bodyStyle: 'm3_gtr',
+    defaultPaint: 'mw_gtr',
+    specLine: '493 HP · V8 4.0L · RWD',
+    powerHp: 493,
+    drivetrain: 'RWD',
+    weightKg: 1100,
+    rating: 5.0,
+    tier: 'S-Class',
+    description: 'Chasis aligerado de competición, alerón GT y escapes laterales listo para Av. Las Palmas.',
+  },
+  {
+    id: 'corvette_c6',
+    name: 'Chevrolet Corvette C6',
+    brand: 'Chevrolet',
+    bodyType: 'Supercar',
+    bodyStyle: 'supercar',
+    defaultPaint: 'mw_webster',
+    specLine: '520 HP · V8 6.0L · RWD',
+    powerHp: 520,
+    drivetrain: 'RWD',
+    weightKg: 1410,
+    rating: 4.9,
+    tier: 'S-Class',
+    description: 'Par brutal desde bajas revoluciones para acelerar fuerte saliendo de las horquillas.',
+  },
+  {
+    id: 'viper_srt10',
+    name: 'Dodge Viper SRT10',
+    brand: 'Dodge',
+    bodyType: 'Supercar',
+    bodyStyle: 'supercar',
+    defaultPaint: 'mw_jv',
+    specLine: '550 HP · V10 8.3L · RWD',
+    powerHp: 550,
+    drivetrain: 'RWD',
+    weightKg: 1520,
+    rating: 4.9,
+    tier: 'S-Class',
+    description: 'Motor V10 atmosférico y carrocería ensanchada con agarre extremo en recta.',
+  },
+  {
+    id: 'cayman_s',
+    name: 'Porsche Cayman S',
+    brand: 'Porsche',
+    bodyType: 'Supercar',
+    bodyStyle: 'supercar',
+    defaultPaint: 'mw_baron',
+    specLine: '360 HP · Flat-6 3.4L · RWD',
+    powerHp: 360,
+    drivetrain: 'RWD',
+    weightKg: 1340,
+    rating: 4.8,
+    tier: 'A-Class',
+    description: 'Motor central equilibrado para enlazar Colegiatura y Chuscalito con precisión.',
+  },
+  {
+    id: 'lancer_evo8',
+    name: 'Mitsubishi Lancer Evo VIII',
+    brand: 'Mitsubishi',
+    bodyType: 'Sedán',
+    bodyStyle: 'sedan',
+    defaultPaint: 'mw_earl',
+    specLine: '410 HP · 2.0T · AWD',
+    powerHp: 410,
+    drivetrain: 'AWD',
+    weightKg: 1380,
+    rating: 4.9,
+    tier: 'A-Class',
+    description: 'Tracción total inteligente pensada para curvas cerradas y asfalto húmedo.',
+  },
+  {
+    id: 'mazda_rx8',
+    name: 'Mazda RX-8',
+    brand: 'Mazda',
+    bodyType: 'Coupé',
+    bodyStyle: 'coupe',
+    defaultPaint: 'mw_izzy',
+    specLine: '310 HP · Rotativo 1.3L · RWD',
+    powerHp: 310,
+    drivetrain: 'RWD',
+    weightKg: 1290,
+    rating: 4.7,
+    tier: 'B-Class',
+    description: 'Chasis liviano de altas RPM ideal para derrape técnico en descenso.',
+  },
+  {
+    id: 'aston_db9',
+    name: 'Aston Martin DB9',
+    brand: 'Aston Martin',
+    bodyType: 'Supercar',
+    bodyStyle: 'supercar',
+    defaultPaint: 'mw_ronnie',
+    specLine: '470 HP · V12 5.9L · RWD',
+    powerHp: 470,
+    drivetrain: 'RWD',
+    weightKg: 1620,
+    rating: 4.8,
+    tier: 'S-Class',
+    description: 'Gran turismo V12 estable a alta velocidad pasando el Mirador hacia Mall Indiana.',
+  },
+  {
+    id: 'mustang_gt',
+    name: 'Ford Mustang GT',
+    brand: 'Ford',
+    bodyType: 'Coupé',
+    bodyStyle: 'coupe',
+    defaultPaint: 'mw_razor',
+    specLine: '440 HP · V8 4.6L · RWD',
+    powerHp: 440,
+    drivetrain: 'RWD',
+    weightKg: 1540,
+    rating: 4.7,
+    tier: 'A-Class',
+    description: 'Muscle car clásico preparado con compresor para empujar sin descanso cuesta arriba.',
+  },
+  {
+    id: 'nissan_350z',
+    name: 'Nissan 350Z (Z33)',
+    brand: 'Nissan',
+    bodyType: 'Coupé',
+    bodyStyle: 'coupe',
+    defaultPaint: '#a6e22e',
+    specLine: '355 HP · V6 3.5L · RWD',
+    powerHp: 355,
+    drivetrain: 'RWD',
+    weightKg: 1445,
+    rating: 4.8,
+    tier: 'A-Class',
+    description: 'Coupé equilibrado con respuesta progresiva para conducción libre y touge.',
+  },
+];
+
+export const PAINT_FINISHES = [
+  { name: 'Most Wanted M3 GTR', hex: 'mw_gtr', swatch: 'linear-gradient(135deg, #d8dee6 48%, #163b96 52%)' },
+  { name: 'Blanco Alpino', hex: '#f1f5f9', swatch: '#f1f5f9' },
+  { name: 'Negro Obsidiana', hex: '#181a1f', swatch: '#181a1f' },
+  { name: 'Plata Titanio', hex: '#94a3b8', swatch: '#94a3b8' },
+  { name: 'Azul Zafiro', hex: '#1d4ed8', swatch: '#1d4ed8' },
+  { name: 'Verde Bayview', hex: '#a6e22e', swatch: '#a6e22e' },
+  { name: 'Webster C6', hex: 'mw_webster', swatch: 'linear-gradient(135deg, #18181b 48%, #b45309 52%)' },
+  { name: 'JV Viper', hex: 'mw_jv', swatch: 'linear-gradient(135deg, #15803d 55%, #18181b 45%)' },
+  { name: 'Baron Cayman', hex: 'mw_baron', swatch: 'linear-gradient(135deg, #18181b 50%, #ea580c 50%)' },
+  { name: 'Earl Evo VIII', hex: 'mw_earl', swatch: 'linear-gradient(135deg, #e2e8f0 48%, #1e3a8a 52%)' },
+];

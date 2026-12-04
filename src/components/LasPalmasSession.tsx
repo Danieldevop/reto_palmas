@@ -28,6 +28,7 @@ import {
 } from '../laspalmas/trackData';
 import { buildLasPalmasEnvironment, type AtmospherePreset } from '../laspalmas/buildTrackScene';
 import { buildCarMesh, type CarRig } from '../laspalmas/buildCarMesh';
+import { buildCarRigFromGlb, loadGlbModel } from '../laspalmas/glbLoader';
 import { createNfsmwPostPipeline, type PostPipeline } from '../laspalmas/postProcessing';
 import { createParticleEffects } from '../laspalmas/particles';
 
@@ -469,7 +470,8 @@ export const LasPalmasSession: React.FC<LasPalmasSessionProps> = ({
             ? 'sedan'
             : 'coupe';
 
-    const playerCar = buildCarMesh({
+    let disposed = false;
+    let playerCar: CarRig = buildCarMesh({
       colorHex: profile?.carColor ?? 'mw_gtr',
       plateText: settingsRef.current.license_plate || 'PALMAS2',
       maxAnisotropy,
@@ -479,6 +481,36 @@ export const LasPalmasSession: React.FC<LasPalmasSessionProps> = ({
       bodyStyle: playerBodyStyle,
     });
     scene.add(playerCar.root);
+
+    if (profile?.customGlbId) {
+      const targetGlbId = profile.customGlbId;
+      const targetYaw = profile.customGlbYawDeg ?? 0;
+      void (async () => {
+        try {
+          const stored = await loadGlbModel(targetGlbId);
+          if (!stored || disposed) return;
+          const glbRig = await buildCarRigFromGlb({
+            buffer: stored.buffer,
+            yawOffsetDeg: targetYaw || stored.yawOffsetDeg,
+            isPlayer: true,
+          });
+          if (disposed) {
+            glbRig.disposables.forEach((d) => d.dispose());
+            return;
+          }
+          glbRig.root.position.copy(playerCar.root.position);
+          glbRig.root.rotation.copy(playerCar.root.rotation);
+          glbRig.bodyGroup.rotation.copy(playerCar.bodyGroup.rotation);
+          scene.remove(playerCar.root);
+          playerCar.disposables.forEach((d) => d.dispose());
+          playerCar = glbRig;
+          scene.add(playerCar.root);
+          setToast(`Modelo 3D cargado: ${stored.name}`);
+        } catch {
+          if (!disposed) setToast('No se pudo cargar el .GLB; usando chasis base');
+        }
+      })();
+    }
 
     // Build 3 AI Rivals (Most Wanted Blacklist-inspired rides)
     const rivalConfigs = [
@@ -588,7 +620,6 @@ export const LasPalmasSession: React.FC<LasPalmasSessionProps> = ({
     window.addEventListener('resize', onResize);
 
     let frameId = 0;
-    let disposed = false;
     let lastTime = performance.now();
     let hudTimer = 0;
     let fpsFrames = 0;

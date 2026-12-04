@@ -25,14 +25,14 @@ interface SavesPanelProps {
 
 const STARTER_CARS = [
   'BMW M3 GTR (E46)',
-  'Nissan 350Z (Z33)',
-  'Mazda RX-7 (FD3S)',
-  'Peugeot 206 S16',
-  'Peugeot 106',
-  'Vauxhall Corsa 1.8',
-  'Toyota Corolla GT-S',
-  'Subaru Impreza WRX STi',
+  'Chevrolet Corvette C6',
+  'Dodge Viper SRT10',
+  'Porsche Cayman S',
   'Mitsubishi Lancer Evo VIII',
+  'Mazda RX-8',
+  'Aston Martin DB9',
+  'Ford Mustang GT',
+  'Nissan 350Z (Z33)',
 ];
 
 const LIVERY_SWATCH_PREVIEW: Record<string, string> = {
@@ -90,21 +90,26 @@ export const SavesPanel: React.FC<SavesPanelProps> = ({
   };
 
   return (
-    <div className="space-y-4">
-      <section className="nfsu2-panel p-5 space-y-5">
+    <div className="space-y-5">
+      <section className="showroom-card p-6 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-bold italic text-[#a6e22e]">{tr(language, 'saves')}</h2>
+          <div>
+            <h2 className="text-xl font-bold tracking-tight text-[#111317]">{tr(language, 'saves')}</h2>
+            <p className="text-[13px] text-[#5c6370] mt-0.5">
+              Perfiles de piloto, capturas en pista y respaldo en la nube.
+            </p>
+          </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={onDownloadBackup} className="nfsu2-btn !h-9 !px-3.5 !text-xs">
-              <Download className="w-3.5 h-3.5" />
+            <button type="button" onClick={onDownloadBackup} className="showroom-btn !h-9 !px-3.5 !text-[13px]">
+              <Download className="w-4 h-4" />
               {tr(language, 'downloadBackup')}
             </button>
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="nfsu2-btn !h-9 !px-3.5 !text-xs"
+              className="showroom-btn !h-9 !px-3.5 !text-[13px]"
             >
-              <Upload className="w-3.5 h-3.5" />
+              <Upload className="w-4 h-4" />
               {tr(language, 'restore')}
             </button>
             <input
@@ -123,32 +128,32 @@ export const SavesPanel: React.FC<SavesPanelProps> = ({
 
         {/* Profiles List */}
         {profiles.length === 0 ? (
-          <div className="rounded-lg border border-[#2c312b] bg-[#141714] px-4 py-3 text-xs text-[#9a9f97]">
-            No profiles yet. Create one below or in the game: it is saved in this browser.
+          <div className="showroom-subcard px-4 py-4 text-sm text-[#5c6370]">
+            Aún no hay perfiles. Crea uno abajo para guardar tu garaje y autos importados en este navegador.
           </div>
         ) : (
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {profiles.map((p) => {
               const isActive = p.id === activeProfileId;
               const isRenaming = renamingId === p.id;
               return (
                 <div
                   key={p.id}
-                  className={`rounded-lg border p-3.5 transition-colors ${
+                  className={`rounded-xl border p-4 transition-colors ${
                     isActive
-                      ? 'border-[#a6e22e]/60 bg-[#a6e22e]/[0.06]'
-                      : 'border-[#2c312b] bg-[#141714]'
+                      ? 'border-2 border-[#111317] bg-[#f8f9fb]'
+                      : 'border-[#e4e6eb] bg-white hover:border-[#cfd4dc]'
                   }`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
                       <span
-                        className="w-3.5 h-3.5 rounded-full shrink-0 border border-white/25"
+                        className="w-4 h-4 rounded-full shrink-0 border border-black/20"
                         style={{ background: LIVERY_SWATCH_PREVIEW[p.carColor] ?? p.carColor }}
                       />
                       {isRenaming ? (
                         <form
-                          className="flex items-center gap-1.5"
+                          className="flex items-center gap-2"
                           onSubmit={(e) => {
                             e.preventDefault();
                             if (renameText.trim()) {
@@ -162,32 +167,34 @@ export const SavesPanel: React.FC<SavesPanelProps> = ({
                             maxLength={7}
                             value={renameText}
                             onChange={(e) => setRenameText(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
-                            className="h-7 w-28 rounded border border-[#a6e22e] bg-[#0e100e] px-2 text-xs font-mono text-[#ededeb] outline-none"
+                            className="showroom-input !h-8 w-32 px-2.5 text-sm font-mono"
                           />
-                          <button type="submit" className="text-xs text-[#a6e22e] font-semibold cursor-pointer">
-                            Save
+                          <button type="submit" className="text-[13px] text-[#111317] font-semibold cursor-pointer">
+                            Guardar
                           </button>
                         </form>
                       ) : (
-                        <span className="font-bold text-sm tracking-wide text-[#ededeb]">{p.name}</span>
+                        <span className="font-bold text-base tracking-tight text-[#111317]">{p.name}</span>
                       )}
-                      <span className="text-xs text-[#9a9f97]">Stage {p.stage}</span>
-                      <span className="text-xs font-mono text-[#a6e22e]">${p.cash.toLocaleString()}</span>
+                      <span className="text-[13px] text-[#5c6370]">Etapa {p.stage}</span>
+                      <span className="text-[13px] font-mono font-semibold text-[#111317]">
+                        ${p.cash.toLocaleString()}
+                      </span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs">
+                    <div className="flex items-center gap-2 text-[13px]">
                       {!isActive && (
                         <button
                           type="button"
                           onClick={() => onSelectProfile(p.id)}
-                          className="px-2.5 py-1 rounded border border-[#3d443b] text-[#ededeb] hover:border-[#a6e22e] cursor-pointer"
+                          className="showroom-btn !h-8 !px-3 !text-[13px]"
                         >
-                          Select
+                          Seleccionar
                         </button>
                       )}
                       {isActive && (
-                        <span className="px-2 py-0.5 rounded bg-[#a6e22e]/15 text-[#a6e22e] font-semibold">
-                          Active
+                        <span className="px-2.5 py-1 rounded-full bg-[#111317] text-white text-xs font-semibold">
+                          Activo
                         </span>
                       )}
                       <button
@@ -196,25 +203,25 @@ export const SavesPanel: React.FC<SavesPanelProps> = ({
                           setRenamingId(p.id);
                           setRenameText(p.name);
                         }}
-                        className="px-2 py-1 text-[#9a9f97] hover:text-[#ededeb] cursor-pointer"
+                        className="px-2.5 py-1 text-[#5c6370] hover:text-[#111317] font-medium cursor-pointer"
                       >
-                        Rename
+                        Renombrar
                       </button>
                       <button
                         type="button"
                         onClick={() => onDeleteProfile(p.id)}
-                        className="p-1 text-[#9a9f97] hover:text-[#f05d5e] cursor-pointer"
-                        title="Delete profile"
+                        className="p-1.5 text-[#5c6370] hover:text-red-600 cursor-pointer"
+                        title="Eliminar perfil"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#9a9f97]">
-                    <span>{p.car}</span>
-                    <span>Garage: {p.garageCars.length} / 10 slots</span>
-                    <span>Played: {formatPlayTime(p.playSeconds)}</span>
-                    <span>Last saved: {p.lastSaved}</span>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] text-[#5c6370]">
+                    <span className="font-medium text-[#111317]">{p.car}</span>
+                    <span>Garaje: {p.garageCars.length} / 10</span>
+                    <span>Jugado: {formatPlayTime(p.playSeconds)}</span>
+                    <span>Último guardado: {p.lastSaved}</span>
                   </div>
                 </div>
               );
@@ -224,7 +231,7 @@ export const SavesPanel: React.FC<SavesPanelProps> = ({
 
         {creating ? (
           <form
-            className="rounded-lg border border-[#2c312b] bg-[#141714] p-3.5 flex flex-wrap items-end gap-3"
+            className="showroom-subcard p-4 flex flex-wrap items-end gap-3"
             onSubmit={(e) => {
               e.preventDefault();
               const clean = newName.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7) || 'RACER';
@@ -234,86 +241,86 @@ export const SavesPanel: React.FC<SavesPanelProps> = ({
             }}
           >
             <div>
-              <label className="block text-[11px] text-[#9a9f97] mb-1">Profile name (max 7)</label>
+              <label className="block text-xs font-semibold text-[#5c6370] mb-1">Nombre (máx. 7)</label>
               <input
                 value={newName}
                 maxLength={7}
-                placeholder="NAME"
+                placeholder="NOMBRE"
                 onChange={(e) => setNewName(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
-                className="h-9 w-32 rounded-lg border border-[#3d443b] bg-[#0e100e] px-3 text-xs font-mono text-[#ededeb] outline-none focus:border-[#a6e22e]"
+                className="showroom-input !h-9 w-36 px-3 text-sm font-mono"
               />
             </div>
-            <div className="flex-1 min-w-[180px]">
-              <label className="block text-[11px] text-[#9a9f97] mb-1">Starter car</label>
+            <div className="flex-1 min-w-[200px]">
+              <label className="block text-xs font-semibold text-[#5c6370] mb-1">Vehículo inicial</label>
               <select
                 value={newCar}
                 onChange={(e) => setNewCar(e.target.value)}
-                className="h-9 w-full rounded-lg border border-[#3d443b] bg-[#0e100e] px-3 text-xs text-[#ededeb] outline-none focus:border-[#a6e22e]"
+                className="showroom-input !h-9 w-full px-3 text-sm"
               >
                 {STARTER_CARS.map((c) => (
                   <option key={c} value={c}>{c}</option>
                 ))}
               </select>
             </div>
-            <button type="submit" className="nfsu2-btn !h-9 !text-xs border-[#a6e22e] text-[#a6e22e]">
-              Create
+            <button type="submit" className="showroom-btn-primary !h-9 !text-[13px]">
+              Crear perfil
             </button>
-            <button type="button" onClick={() => setCreating(false)} className="nfsu2-btn !h-9 !text-xs">
-              Cancel
+            <button type="button" onClick={() => setCreating(false)} className="showroom-btn !h-9 !text-[13px]">
+              Cancelar
             </button>
           </form>
         ) : (
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9a9f97]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#5c6370]">
             <span>
-              To save while playing: <KbdCap>Esc</KbdCap> or <KbdCap>Start</KbdCap> &gt; Garage &gt; Save
+              Para pausar en pista: <KbdCap>Esc</KbdCap> o <KbdCap>F9</KbdCap>
             </span>
             <button
               type="button"
               onClick={() => setCreating(true)}
-              className="inline-flex items-center gap-1 text-[#a6e22e] font-semibold hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[#111317] font-semibold hover:underline cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5" /> New profile
+              <Plus className="w-4 h-4" /> Nuevo perfil
             </button>
           </div>
         )}
 
         {/* Screenshots */}
-        <div className="pt-2 border-t border-[#242823] space-y-3">
+        <div className="pt-4 border-t border-[#e4e6eb] space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold italic text-[#a6e22e]">{tr(language, 'screenshots')}</h3>
+            <h3 className="text-base font-bold text-[#111317]">{tr(language, 'screenshots')}</h3>
             <div className="flex items-center gap-3">
-              <span className="text-xs text-[#9a9f97]">
-                Screenshot with <KbdCap>F12</KbdCap>
+              <span className="text-[13px] text-[#5c6370]">
+                Captura con <KbdCap>F12</KbdCap>
               </span>
               {screenshots.length > 0 && (
                 <button
                   type="button"
                   onClick={onDeleteAllScreenshots}
-                  className="text-xs text-[#f05d5e] hover:underline cursor-pointer"
+                  className="text-[13px] font-medium text-red-600 hover:underline cursor-pointer"
                 >
-                  Delete all
+                  Borrar todas
                 </button>
               )}
             </div>
           </div>
 
           {screenshots.length === 0 ? (
-            <p className="text-xs text-[#9a9f97]">
-              None yet. Press Play and hit <KbdCap>F12</KbdCap> during Bayview Free Roam to save PNG shots here.
+            <p className="text-[13px] text-[#5c6370]">
+              Sin capturas aún. Presiona <KbdCap>F12</KbdCap> mientras conduces en Av. Las Palmas para guardar fotos PNG aquí.
             </p>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {screenshots.map((shot) => (
                 <button
                   key={shot.id}
                   type="button"
                   onClick={() => setPreviewShot(shot)}
-                  className="group relative rounded-lg overflow-hidden border border-[#2c312b] bg-black aspect-video text-left cursor-pointer hover:border-[#a6e22e]"
+                  className="group relative rounded-xl overflow-hidden border border-[#e4e6eb] bg-black aspect-video text-left cursor-pointer hover:border-[#111317]"
                 >
                   <img src={shot.dataUrl} alt={shot.car} className="w-full h-full object-cover" />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2 py-1.5 text-[11px]">
-                    <div className="font-semibold text-[#ededeb] truncate">{shot.car}</div>
-                    <div className="text-[#9a9f97] text-[10px] truncate">{shot.location}</div>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 py-2 text-xs">
+                    <div className="font-semibold text-white truncate">{shot.car}</div>
+                    <div className="text-[#d1d5db] text-[11px] truncate">{shot.location}</div>
                   </div>
                 </button>
               ))}
@@ -322,22 +329,20 @@ export const SavesPanel: React.FC<SavesPanelProps> = ({
         </div>
 
         {/* Cloud Saves */}
-        <div className="pt-2 border-t border-[#242823] space-y-3">
+        <div className="pt-4 border-t border-[#e4e6eb] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-bold italic text-[#a6e22e]">{tr(language, 'cloudSaves')}</h3>
+              <h3 className="text-base font-bold text-[#111317]">{tr(language, 'cloudSaves')}</h3>
               {cloud.enabled && cloud.lastSynced && (
-                <p className="text-[11px] text-[#9a9f97]">Last synced {cloud.lastSynced}</p>
+                <p className="text-xs text-[#5c6370]">Última sincronización: {cloud.lastSynced}</p>
               )}
             </div>
             <button
               type="button"
               onClick={onToggleCloud}
-              className={`nfsu2-btn !h-9 !px-3.5 !text-xs ${
-                cloud.enabled ? '!border-[#a6e22e] text-[#a6e22e]' : ''
-              }`}
+              className={cloud.enabled ? 'showroom-btn-primary !h-9 !px-4 !text-[13px]' : 'showroom-btn !h-9 !px-4 !text-[13px]'}
             >
-              {cloud.enabled ? 'Cloud sync active' : tr(language, 'enableCloud')}
+              {cloud.enabled ? 'Sincronización activa' : tr(language, 'enableCloud')}
             </button>
           </div>
 
@@ -348,27 +353,27 @@ export const SavesPanel: React.FC<SavesPanelProps> = ({
                 value={cloud.enabled ? cloud.passphrase : passInput}
                 onChange={(e) => setPassInput(e.target.value)}
                 readOnly={cloud.enabled}
-                placeholder="Enter your keyphrase (e.g. nfsu2-xyz-...)"
-                className="nfsu2-control w-full rounded-lg border border-[#3d443b] bg-[#141714] pl-3.5 pr-16 text-xs font-mono text-[#ededeb] outline-none focus:border-[#a6e22e]"
+                placeholder="Ingresa tu frase clave (ej. nfsu2-xyz-...)"
+                className="showroom-input w-full pl-3.5 pr-16 text-[13px] font-mono"
               />
               <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
                 {(cloud.passphrase || passInput) && (
                   <button
                     type="button"
                     onClick={handleCopyPass}
-                    className="p-1.5 text-[#9a9f97] hover:text-[#ededeb] cursor-pointer"
-                    title="Copy passphrase"
+                    className="p-1.5 text-[#5c6370] hover:text-[#111317] cursor-pointer"
+                    title="Copiar frase clave"
                   >
-                    {copied ? <Check className="w-3.5 h-3.5 text-[#a6e22e]" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? <Check className="w-4 h-4 text-[#111317]" /> : <Copy className="w-4 h-4" />}
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => setShowPass((v) => !v)}
-                  className="p-1.5 text-[#9a9f97] hover:text-[#ededeb] cursor-pointer"
-                  title="Show or hide passphrase"
+                  className="p-1.5 text-[#5c6370] hover:text-[#111317] cursor-pointer"
+                  title="Mostrar u ocultar"
                 >
-                  {showPass ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
@@ -377,13 +382,13 @@ export const SavesPanel: React.FC<SavesPanelProps> = ({
               onClick={() => {
                 if (passInput.trim()) onLoadCloudPassphrase(passInput.trim());
               }}
-              className="nfsu2-btn !px-4 !text-xs"
+              className="showroom-btn !px-4 !text-[13px]"
             >
               {tr(language, 'load')}
             </button>
           </div>
-          <p className="text-xs text-[#9a9f97]">
-            Make a keyphrase, or enter yours to load your saves across browsers. There is no account and no email.
+          <p className="text-[13px] text-[#5c6370]">
+            Crea o ingresa una frase clave para sincronizar tus partidas entre navegadores sin cuentas ni correos.
           </p>
         </div>
       </section>

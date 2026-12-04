@@ -12,34 +12,33 @@ interface ControlsCardProps {
 }
 
 const KEYBOARD_ROWS: { label: string; keys: string[] }[] = [
-  { label: 'Throttle, brake and reverse', keys: ['↑', '↓'] },
-  { label: 'Steer (or W A S D)', keys: ['←', '→'] },
-  { label: 'Nitrous', keys: ['Alt'] },
-  { label: 'Handbrake', keys: ['Space'] },
-  { label: 'Shift up, shift down (manual)', keys: ['Shift', 'Ctrl'] },
-  { label: 'Change camera, look back', keys: ['C', 'B'] },
-  { label: 'Respawn', keys: ['R'] },
-  { label: 'Hydraulics (hold, then the arrows)', keys: ['H', 'J'] },
-  { label: 'Headlights / High beam', keys: ['G'] },
-  { label: 'Drift mode (free roam)', keys: ['X'] },
-  { label: 'Hood, trunk and doors (parked)', keys: ['O'] },
-  { label: 'Horn / Quick chat', keys: ['N', '1–4'] },
-  { label: 'Photo mode / Screenshot', keys: ['F12'] },
-  { label: 'Page menu / FPS / Hide HUD', keys: ['F9', 'F8', 'F10'] },
+  { label: 'Acelerar, frenar y reversa', keys: ['↑', '↓'] },
+  { label: 'Girar dirección (o W A S D)', keys: ['←', '→'] },
+  { label: 'Nitro (NOS)', keys: ['Alt'] },
+  { label: 'Freno de mano / Derrape', keys: ['Space'] },
+  { label: 'Cambiar cámara / Mirar atrás', keys: ['C', 'B'] },
+  { label: 'Speedbreaker (cámara lenta)', keys: ['Q'] },
+  { label: 'Reubicar vehículo en vía', keys: ['R'] },
+  { label: 'Luces / Altas', keys: ['G'] },
+  { label: 'Modo Drift libre', keys: ['X'] },
+  { label: 'Abrir capó y puertas (detenido)', keys: ['O'] },
+  { label: 'Bocina / Chat rápido', keys: ['N', '1–4'] },
+  { label: 'Modo foto / Captura PNG', keys: ['F12'] },
+  { label: 'Pausa / FPS / Ocultar HUD', keys: ['F9', 'F8', 'F10'] },
 ];
 
 const SITE_BIND_LABELS: { key: keyof Omit<SiteKeybindings, 'free_look'>; label: string }[] = [
-  { key: 'drift_mode', label: 'Drift mode' },
-  { key: 'showoff', label: 'Hood, trunk and doors' },
-  { key: 'horn', label: 'Horn' },
-  { key: 'headlights', label: 'Headlights' },
-  { key: 'messages', label: 'Messages' },
-  { key: 'friends', label: 'Friends' },
-  { key: 'photo_mode', label: 'Photo mode' },
-  { key: 'hud_hide', label: 'Hide HUD' },
-  { key: 'page_menu', label: 'Page menu' },
-  { key: 'next_song', label: 'Next song' },
-  { key: 'fps_counter', label: 'Frame-rate counter' },
+  { key: 'drift_mode', label: 'Modo Drift' },
+  { key: 'showoff', label: 'Capó y puertas' },
+  { key: 'horn', label: 'Bocina' },
+  { key: 'headlights', label: 'Luces' },
+  { key: 'messages', label: 'Mensajes' },
+  { key: 'friends', label: 'Amigos' },
+  { key: 'photo_mode', label: 'Modo foto' },
+  { key: 'hud_hide', label: 'Ocultar HUD' },
+  { key: 'page_menu', label: 'Menú de pausa' },
+  { key: 'next_song', label: 'Siguiente canción' },
+  { key: 'fps_counter', label: 'Contador FPS' },
 ];
 
 export const ControlsCard: React.FC<ControlsCardProps> = ({ settings, language, onChange }) => {
@@ -85,12 +84,12 @@ export const ControlsCard: React.FC<ControlsCardProps> = ({ settings, language, 
   }, [capturingKey, onChange, settings.siteKeys]);
 
   return (
-    <section className="nfsu2-panel p-5">
-      <h2 className="text-lg font-bold italic text-[#a6e22e] tracking-tight mb-3">
+    <section className="showroom-card p-6">
+      <h2 className="text-xl font-bold tracking-tight text-[#111317] mb-3">
         {tr(language, 'controls')}
       </h2>
 
-      <div className="flex items-center gap-5 border-b border-[#2c312b] mb-4">
+      <div className="flex items-center gap-6 border-b border-[#e4e6eb] mb-4">
         {(['keyboard', 'controller', 'site'] as ControlsSubTab[]).map((tab) => {
           const active = subTab === tab;
           return (
@@ -98,10 +97,10 @@ export const ControlsCard: React.FC<ControlsCardProps> = ({ settings, language, 
               key={tab}
               type="button"
               onClick={() => setSubTab(tab)}
-              className={`pb-2 text-sm font-semibold border-b-2 -mb-px transition-colors cursor-pointer ${
+              className={`pb-2.5 text-sm font-semibold border-b-2 -mb-px transition-colors cursor-pointer ${
                 active
-                  ? 'text-[#a6e22e] border-[#a6e22e]'
-                  : 'text-[#9a9f97] border-transparent hover:text-[#ededeb]'
+                  ? 'text-[#111317] border-[#111317]'
+                  : 'text-[#646b77] border-transparent hover:text-[#111317]'
               }`}
             >
               {tr(language, tab)}
@@ -111,11 +110,11 @@ export const ControlsCard: React.FC<ControlsCardProps> = ({ settings, language, 
       </div>
 
       {subTab === 'keyboard' && (
-        <div className="divide-y divide-[#232722]">
+        <div className="divide-y divide-[#eceef2]">
           {KEYBOARD_ROWS.map((row) => (
-            <div key={row.label} className="flex items-center justify-between gap-3 py-2 text-xs">
-              <span className="text-[#d6dad3]">{row.label}</span>
-              <span className="flex items-center gap-1 shrink-0">
+            <div key={row.label} className="flex items-center justify-between gap-3 py-3 text-sm">
+              <span className="font-medium text-[#111317]">{row.label}</span>
+              <span className="flex items-center gap-1.5 shrink-0">
                 {row.keys.map((k) => (
                   <KbdCap key={k}>{k}</KbdCap>
                 ))}
@@ -126,28 +125,28 @@ export const ControlsCard: React.FC<ControlsCardProps> = ({ settings, language, 
       )}
 
       {subTab === 'controller' && (
-        <div className="space-y-3.5 text-xs">
-          <div className="rounded-lg bg-[#121412] border border-[#2c312b] p-3 flex items-start gap-2.5">
-            <Gamepad2 className="w-4 h-4 text-[#a6e22e] shrink-0 mt-0.5" />
+        <div className="space-y-4 text-sm">
+          <div className="showroom-subcard p-3.5 flex items-start gap-3">
+            <Gamepad2 className="w-5 h-5 text-[#111317] shrink-0 mt-0.5" />
             <div>
-              <div className="font-semibold text-[#ededeb]">
-                {padNames.length > 0 ? `${padNames.length} controller connected` : 'No controller detected yet'}
+              <div className="font-semibold text-[#111317]">
+                {padNames.length > 0 ? `${padNames.length} control conectado` : 'Sin mando detectado aún'}
               </div>
-              <div className="text-[#9a9f97] mt-0.5">
+              <div className="text-[13px] text-[#5c6370] mt-0.5">
                 {padNames.length > 0
                   ? padNames[0]
-                  : 'Press any button on an Xbox, PlayStation, Steam Deck, or wheel controller to wake browser input.'}
+                  : 'Pulsa cualquier botón en un mando Xbox, PlayStation o volante para activarlo.'}
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-between">
-            <span className="text-[#d6dad3] font-medium">Rumble</span>
+          <div className="flex items-center justify-between py-1">
+            <span className="text-[#111317] font-medium">Vibración (Rumble)</span>
             <ToggleSwitch checked={settings.rumble} onChange={(v) => onChange({ rumble: v })} />
           </div>
 
-          <div className="flex items-center justify-between">
-            <span className="text-[#d6dad3] font-medium">Button labels</span>
+          <div className="flex items-center justify-between py-1">
+            <span className="text-[#111317] font-medium">Iconos de botones</span>
             <SegmentedControl
               value={settings.button_labels}
               options={[
@@ -158,8 +157,8 @@ export const ControlsCard: React.FC<ControlsCardProps> = ({ settings, language, 
             />
           </div>
 
-          <div className="flex items-center justify-between">
-            <span className="text-[#d6dad3] font-medium">Controller mode</span>
+          <div className="flex items-center justify-between py-1">
+            <span className="text-[#111317] font-medium">Modo de mando</span>
             <SegmentedControl
               value={settings.controller_mode}
               options={[
@@ -171,10 +170,10 @@ export const ControlsCard: React.FC<ControlsCardProps> = ({ settings, language, 
             />
           </div>
 
-          <div className="space-y-1">
-            <div className="flex justify-between text-[#9a9f97]">
-              <span>Stick dead zone</span>
-              <span className="text-[#ededeb] font-mono">{settings.deadzone}%</span>
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-[13px] text-[#5c6370]">
+              <span>Zona muerta del stick</span>
+              <span className="text-[#111317] font-mono font-semibold">{settings.deadzone}%</span>
             </div>
             <input
               type="range"
@@ -182,14 +181,14 @@ export const ControlsCard: React.FC<ControlsCardProps> = ({ settings, language, 
               max={35}
               value={settings.deadzone}
               onChange={(e) => onChange({ deadzone: Number(e.target.value) })}
-              className="w-full accent-[#a6e22e]"
+              className="w-full accent-[#111317]"
             />
           </div>
 
-          <div className="space-y-1">
-            <div className="flex justify-between text-[#9a9f97]">
-              <span>Trigger full press</span>
-              <span className="text-[#ededeb] font-mono">{settings.trigger_full}%</span>
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-[13px] text-[#5c6370]">
+              <span>Sensibilidad de gatillos</span>
+              <span className="text-[#111317] font-mono font-semibold">{settings.trigger_full}%</span>
             </div>
             <input
               type="range"
@@ -197,39 +196,39 @@ export const ControlsCard: React.FC<ControlsCardProps> = ({ settings, language, 
               max={100}
               value={settings.trigger_full}
               onChange={(e) => onChange({ trigger_full: Number(e.target.value) })}
-              className="w-full accent-[#a6e22e]"
+              className="w-full accent-[#111317]"
             />
           </div>
         </div>
       )}
 
       {subTab === 'site' && (
-        <div className="space-y-2 text-xs">
-          <p className="text-[#9a9f97] mb-2">
-            Click a key to rebind. Press <KbdCap>Esc</KbdCap> to cancel.
+        <div className="space-y-3 text-sm">
+          <p className="text-[13px] text-[#5c6370]">
+            Haz clic en una tecla para reasignarla. Pulsa <KbdCap>Esc</KbdCap> para cancelar.
           </p>
-          <div className="divide-y divide-[#232722]">
+          <div className="divide-y divide-[#eceef2]">
             {SITE_BIND_LABELS.map((item) => {
               const isWaiting = capturingKey === item.key;
               return (
-                <div key={item.key} className="flex items-center justify-between py-2">
-                  <span className="text-[#d6dad3]">{item.label}</span>
+                <div key={item.key} className="flex items-center justify-between py-2.5">
+                  <span className="font-medium text-[#111317]">{item.label}</span>
                   <button
                     type="button"
                     onClick={() => setCapturingKey(item.key)}
-                    className={`px-2.5 py-1 rounded border text-xs font-mono cursor-pointer transition-colors ${
+                    className={`px-3 py-1 rounded-md border text-[13px] font-mono cursor-pointer transition-colors ${
                       isWaiting
-                        ? 'border-[#a6e22e] bg-[#a6e22e]/15 text-[#a6e22e]'
-                        : 'border-[#3d443b] bg-[#141613] text-[#ededeb] hover:border-[#626c5f]'
+                        ? 'border-[#111317] bg-[#111317] text-white'
+                        : 'border-[#cfd4dc] bg-[#f8f9fb] text-[#111317] hover:border-[#111317]'
                     }`}
                   >
-                    {isWaiting ? 'Press key...' : settings.siteKeys[item.key]}
+                    {isWaiting ? 'Pulsa tecla...' : settings.siteKeys[item.key]}
                   </button>
                 </div>
               );
             })}
-            <div className="flex items-center justify-between py-2">
-              <span className="text-[#d6dad3]">Right-stick free look</span>
+            <div className="flex items-center justify-between py-2.5">
+              <span className="font-medium text-[#111317]">Cámara libre con stick derecho</span>
               <button
                 type="button"
                 onClick={() =>
@@ -240,7 +239,7 @@ export const ControlsCard: React.FC<ControlsCardProps> = ({ settings, language, 
                     },
                   })
                 }
-                className="px-2.5 py-1 rounded border border-[#3d443b] bg-[#141613] text-[#ededeb] hover:border-[#626c5f] cursor-pointer font-semibold"
+                className="showroom-btn !h-8 !px-3 !text-[13px]"
               >
                 {settings.siteKeys.free_look === 'auto' ? 'Auto' : 'Off'}
               </button>
@@ -250,10 +249,10 @@ export const ControlsCard: React.FC<ControlsCardProps> = ({ settings, language, 
           <button
             type="button"
             onClick={() => onChange({ siteKeys: { ...DEFAULT_SETTINGS.siteKeys } })}
-            className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#9a9f97] hover:text-[#a6e22e] cursor-pointer"
+            className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#5c6370] hover:text-[#111317] cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Reset site keys
+            <RotateCcw className="w-4 h-4" />
+            Restablecer teclas
           </button>
         </div>
       )}
