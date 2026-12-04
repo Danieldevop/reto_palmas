@@ -24,6 +24,7 @@ interface SavesPanelProps {
 }
 
 const STARTER_CARS = [
+  'BMW M3 GTR (E46)',
   'Nissan 350Z (Z33)',
   'Mazda RX-7 (FD3S)',
   'Peugeot 206 S16',
@@ -33,6 +34,17 @@ const STARTER_CARS = [
   'Subaru Impreza WRX STi',
   'Mitsubishi Lancer Evo VIII',
 ];
+
+const LIVERY_SWATCH_PREVIEW: Record<string, string> = {
+  mw_gtr: 'linear-gradient(135deg, #cbd5e1 48%, #1d4ed8 52%)',
+  mw_webster: 'linear-gradient(135deg, #18181b 48%, #b45309 52%)',
+  mw_jv: 'linear-gradient(135deg, #15803d 55%, #18181b 45%)',
+  mw_baron: 'linear-gradient(135deg, #18181b 50%, #ea580c 50%)',
+  mw_earl: 'linear-gradient(135deg, #e2e8f0 48%, #1e3a8a 52%)',
+  mw_izzy: 'linear-gradient(135deg, #64748b 48%, #b91c1c 52%)',
+  mw_ronnie: 'linear-gradient(135deg, #ca8a04 52%, #14532d 48%)',
+  mw_razor: 'linear-gradient(135deg, #d6d3cb 48%, #7f1d1d 52%)',
+};
 
 function formatPlayTime(sec: number): string {
   const h = Math.floor(sec / 3600);
@@ -131,8 +143,8 @@ export const SavesPanel: React.FC<SavesPanelProps> = ({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
-                        className="w-3 h-3 rounded-full shrink-0 border border-white/20"
-                        style={{ backgroundColor: p.carColor }}
+                        className="w-3.5 h-3.5 rounded-full shrink-0 border border-white/25"
+                        style={{ background: LIVERY_SWATCH_PREVIEW[p.carColor] ?? p.carColor }}
                       />
                       {isRenaming ? (
                         <form

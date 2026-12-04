@@ -39,14 +39,14 @@ export const INITIAL_PROFILES: Profile[] = [
   {
     id: 'prof_rachel',
     name: 'BAYVIEW',
-    car: 'Nissan 350Z (Z33)',
-    carColor: '#a6e22e',
+    car: 'BMW M3 GTR (E46)',
+    carColor: 'mw_gtr',
     stage: 3,
     cash: 28450,
     repStars: 5.5,
     playSeconds: 5120,
     lastSaved: 'Today, 14:20',
-    garageCars: ['Nissan 350Z (Z33)', 'Mazda RX-7 (FD3S)', 'Peugeot 106', 'Toyota Corolla GT-S'],
+    garageCars: ['BMW M3 GTR (E46)', 'Nissan 350Z (Z33)', 'Mazda RX-7 (FD3S)', 'Toyota Corolla GT-S'],
     stance: {
       frontCamber: 4.5,
       rearCamber: 6.0,

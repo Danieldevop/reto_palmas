@@ -15,6 +15,7 @@ interface OnlinePanelProps {
 
 const FLAGS = [
   { code: 'NONE', label: 'None' },
+  { code: 'CO', label: 'CO · Colombia' },
   { code: 'US', label: 'US · United States' },
   { code: 'GB', label: 'GB · United Kingdom' },
   { code: 'DE', label: 'DE · Germany' },
